@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>الاختبار التفاعلي للغة الإنجليزية — مع النطق البشري والترجمة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --accent: #7c3aed;
+    --success: #16a34a;
+    --success-soft: #dcfce7;
+    --danger: #dc2626;
+    --danger-soft: #fee2e2;
+    --warning: #d97706;
+    --warning-soft: #fef3c7;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --shadow: 0 10px 28px -8px rgba(15, 23, 42, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding-bottom: 70px;
+  }
+
+  .en {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  /* Sticky Top Header */
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 18px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  }
+
+  .topbar-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    font-weight: 800;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+
+  .brand p {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .accent-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: #f1f5f9;
+    padding: 3px 6px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .accent-label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--text);
+    padding: 0 6px;
+  }
+
+  .accent-btn {
+    border: none;
+    background: transparent;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--muted);
+    transition: 0.2s;
+  }
+
+  .accent-btn.active {
+    background: #fff;
+    color: var(--primary);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+
+  .score-pill {
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    border: 1px solid #bfdbfe;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .reset-btn {
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .reset-btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+
+  .progress-wrap {
+    max-width: 1080px;
+    margin: 8px auto 0;
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2563eb, #16a34a);
+    transition: width 0.35s ease;
+  }
+
+  /* Container */
+  .container {
+    max-width: 1080px;
+    margin: 22px auto 0;
+    padding: 0 16px;
+  }
+
+  /* Helper Banner */
+  .helper-banner {
+    background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+    border: 1px solid #dbeafe;
+    border-radius: 16px;
+    padding: 13px 18px;
+    margin-bottom: 18px;
+    font-size: 0.9rem;
+  }
+
+  /* Section Tabs */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 18px;
+  }
+
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 9px 15px;
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s;
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.22);
+  }
+
+  /* Section Card */
+  .section-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 22px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+
+  .section-badge {
+    display: inline-block;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 0.78rem;
+    padding: 3px 10px;
+    border-radius: 8px;
+    margin-bottom: 4px;
+  }
+
+  .section-title {
+    margin: 0;
+    font-size: 1.18rem;
+    font-weight: 800;
+  }
+
+  .section-sub {
+    margin: 2px 0 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  /* Clickable English Words */
+  .word-token {
+    display: inline-block;
+    padding: 1px 4px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    border-bottom: 1px dashed #93c5fd;
+  }
+  .word-token:hover {
+    background: #dbeafe;
+    color: var(--primary-dark);
+  }
+
+  .mini-tools {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    transition: 0.15s;
+  }
+  .icon-btn:hover { background: #e0f2fe; border-color: #7dd3fc; color: #0369a1; }
+
+  /* Question Item */
+  .q-item {
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 15px 16px;
+    margin-bottom: 14px;
+    background: #fcfdff;
+    transition: border-color 0.2s;
+  }
+  .q-item.correct { border-color: #86efac; background: #f0fdf4; }
+  .q-item.wrong { border-color: #fca5a5; background: #fef2f2; }
+
+  .q-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .q-prompt {
+    font-size: 1.05rem;
+    font-weight: 600;
+    direction: ltr;
+    text-align: left;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px;
+  }
+
+  .opt-wrap {
+    display: flex;
+    align-items: stretch;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    overflow: hidden;
+    transition: 0.18s;
+  }
+  .opt-wrap:hover { border-color: #93c5fd; }
+  .opt-wrap.chosen-correct { border-color: var(--success); background: var(--success-soft); }
+  .opt-wrap.chosen-wrong { border-color: var(--danger); background: var(--danger-soft); }
+
+  .opt-main {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 10px 12px;
+    text-align: left;
+    direction: ltr;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.96rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text);
+  }
+
+  .opt-side {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 0 6px;
+    background: rgba(241, 245, 249, 0.7);
+    border-right: 1px solid var(--border);
+  }
+
+  .opt-mini {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 4px 5px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+  }
+  .opt-mini:hover { background: #e2e8f0; }
+
+  .feedback-box {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    display: none;
+  }
+  .feedback-box.show { display: block; }
+  .feedback-box.ok { background: var(--success-soft); color: #14532d; }
+  .feedback-box.no { background: var(--danger-soft); color: #7f1d1d; }
+
+  /* Section 3: Spelling Letter Inputs */
+  .spell-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    direction: ltr;
+  }
+
+  .letters-track {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    direction: ltr;
+  }
+
+  .static-char {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    padding: 4px 3px;
+    color: var(--text);
+  }
+
+  .letter-input {
+    width: 34px;
+    height: 40px;
+    text-align: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    border: 2px solid #cbd5e1;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--primary-dark);
+    text-transform: lowercase;
+    outline: none;
+    transition: 0.15s;
+  }
+  .letter-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  }
+  .letter-input.ok {
+    border-color: var(--success);
+    background: var(--success-soft);
+    color: #14532d;
+  }
+  .letter-input.no {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+    color: #7f1d1d;
+  }
+
+  .check-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: 0.18s;
+  }
+  .check-btn:hover { background: var(--primary-dark); }
+
+  /* Sections 4 & 5: Real Matching with SVG Lines + Letter Inputs */
+  .match-board {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 70px 1.35fr;
+    gap: 10px;
+    align-items: stretch;
+    direction: ltr;
+    margin-top: 10px;
+  }
+
+  @media (max-width: 720px) {
+    .match-board {
+      grid-template-columns: 1fr;
+    }
+    .match-svg { display: none; }
+  }
+
+  .match-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 2;
+  }
+
+  .match-svg {
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .match-left-item, .match-right-item {
+    border: 1.5px solid var(--border);
+    background: #fff;
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    transition: 0.18s;
+    min-height: 50px;
+  }
+
+  .match-left-item:hover, .match-right-item:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+  }
+
+  .match-left-item.selected {
+    border-color: var(--accent);
+    background: #f5f3ff;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+  }
+
+  .match-left-item.correct, .match-right-item.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+  }
+  .match-left-item.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+
+  .match-letter-box {
+    width: 34px;
+    height: 34px;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    text-align: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    text-transform: lowercase;
+    color: var(--primary-dark);
+    background: #f8fafc;
+  }
+  .match-letter-box:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #fff;
+  }
+
+  .pill-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    font-weight: 800;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  /* Section 6: Word Bank + Inline Typing */
+  .word-bank {
+    background: #fffbeb;
+    border: 2px solid #fde68a;
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    direction: ltr;
+  }
+
+  .bank-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff;
+    border: 1.5px solid #f59e0b;
+    border-radius: 10px;
+    padding: 6px 11px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: 0.18s;
+  }
+  .bank-chip:hover { background: #fef3c7; transform: translateY(-1px); }
+  .bank-chip.used {
+    opacity: 0.45;
+    text-decoration: line-through;
+    border-color: #cbd5e1;
+  }
+
+  .blank-input {
+    width: 145px;
+    padding: 5px 10px;
+    margin: 2px 4px;
+    border: none;
+    border-bottom: 2.5px solid var(--primary);
+    background: #eff6ff;
+    border-radius: 6px 6px 0 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    text-align: center;
+    outline: none;
+    transition: 0.18s;
+  }
+  .blank-input:focus {
+    background: #dbeafe;
+    border-bottom-color: var(--accent);
+  }
+  .blank-input.ok {
+    background: var(--success-soft);
+    border-bottom-color: var(--success);
+    color: #14532d;
+  }
+  .blank-input.no {
+    background: var(--danger-soft);
+    border-bottom-color: var(--danger);
+    color: #7f1d1d;
+  }
+
+  /* Translation & Audio Floating Card */
+  .translator-toast {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%) translateY(130%);
+    width: min(94vw, 520px);
+    background: #0f172a;
+    color: #fff;
+    border-radius: 18px;
+    padding: 15px 18px;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.35);
+    z-index: 200;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .translator-toast.open {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .toast-word {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #60a5fa;
+    direction: ltr;
+  }
+  .toast-ar {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #fde047;
+  }
+  .toast-pos {
+    font-size: 0.78rem;
+    color: #94a3b8;
+  }
+
+  .toast-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .speak-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: #2563eb;
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: 0.2s;
+  }
+  .speak-circle:hover { background: #3b82f6; transform: scale(1.06); }
+  .speak-circle.playing { background: #16a34a; animation: pulse 1s infinite; }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.6); }
+    70% { box-shadow: 0 0 0 12px rgba(22, 163, 74, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+  }
+
+  .close-toast {
+    background: rgba(255,255,255,0.12);
+    border: none;
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+
+  .example-box {
+    background: #f1f5f9;
+    border-right: 4px solid #64748b;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    font-size: 0.92rem;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-icon">En</div>
+      <div>
+        <h1>الاختبار التفاعلي الشامل</h1>
+        <p>نطق بشري عالي الوضوح + ترجمة فورية لأي كلمة</p>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="accent-switch" title="اختر لهجة الصوت البشري">
+        <span class="accent-label">🗣️ الصوت البشري:</span>
+        <button class="accent-btn active" id="btn-us" onclick="setAccent('en-US')">🇺🇸 أمريكي</button>
+        <button class="accent-btn" id="btn-uk" onclick="setAccent('en-GB')">🇬🇧 بريطاني</button>
+      </div>
+
+      <div class="score-pill">
+        <span>النتيجة:</span>
+        <span id="score-text">0 / 44</span>
+      </div>
+
+      <button class="reset-btn" onclick="resetAll()">🔄 إعادة الاختبار</button>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progress-bar"></div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="helper-banner">
+    💡 <strong>تلميح ذكي:</strong> اضغط على <strong>أي كلمة إنجليزية</strong> في الجمل أو الخيارات لعرض ترجمتها للعربية وسماع نطقها البشري الواضح.
+  </div>
+
+  <nav class="tabs" id="tabs-bar">
+    <button class="tab-btn active" onclick="filterSection('all', this)">الكل (6 أقسام)</button>
+    <button class="tab-btn" onclick="filterSection('sec1', this)">1. Question Tags</button>
+    <button class="tab-btn" onclick="filterSection('sec2', this)">2. الكلمة المختلفة</button>
+    <button class="tab-btn" onclick="filterSection('sec3', this)">3. إكمال الحروف</button>
+    <button class="tab-btn" onclick="filterSection('sec4', this)">4. توصيل المفردات A</button>
+    <button class="tab-btn" onclick="filterSection('sec5', this)">5. توصيل القراءة A</button>
+    <button class="tab-btn" onclick="filterSection('sec6', this)">6. Quick Check</button>
+  </nav>
+
+  <!-- SECTION 1 -->
+  <section class="section-card" id="sec1">
+    <div class="section-head">
+      <div>
+        <span class="section-badge">القسم الأول • Grammar</span>
+        <h2 class="section-title">Write the question tags (الأسئلة الذيلية)</h2>
+        <p class="section-sub">اختر السؤال الذيلي الصحيح لكل جملة (إذا كانت الجملة مثبتة يكون السؤال منفياً والعكس).</p>
+      </div>
+    </div>
+    <div id="sec1-list"></div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section class="section-card" id="sec2">
+    <div class="section-head">
+      <div>
+        <span class="section-badge">القسم الثاني • Vocabulary</span>
+        <h2 class="section-title">Circle the word that doesn't belong (اختر الكلمة المختلفة)</h2>
+        <p class="section-sub">حدد الكلمة التي لا تنتمي للمجموعة من حيث المعنى.</p>
+      </div>
+    </div>
+    <div class="example-box">
+      <strong>مثال محلول:</strong>
+      <span class="en" style="margin-right:8px;">
+        a. <span class="word-token" onclick="inspectWord('cyber')">cyber</span> |
+        b. <strong style="color:#16a34a; text-decoration:underline;"><span class="word-token" onclick="inspectWord('in person')">in person</span></strong> (المختلفة: وجهاً لوجه، والباقي عبر الإنترنت) |
+        c. <span class="word-token" onclick="inspectWord('online')">online</span> |
+        d. <span class="word-token" onclick="inspectWord('virtual')">virtual</span>
+      </span>
+    </div>
+    <div id="sec2-list"></div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section class="section-card" id="sec3">
+    <div class="section-head">
+      <div>
+        <span class="section-badge">القسم الثالث • Spelling</span>
+        <h2 class="section-title">Write the missing letters (أكمل الحروف الناقصة كتابةً)</h2>
+        <p class="section-sub">اكتب الحروف الناقصة داخل المربعات ثم اضغط على «تحقق من الإجابة».</p>
+      </div>
+    </div>
+    <div class="example-box">
+      <strong>مثال محلول:</strong>
+      <span class="en" style="font-size:1.1rem; font-weight:700; margin-right:8px;">
+        c <u style="color:#2563eb">o</u> z <u style="color:#2563eb">y</u> → <span class="word-token" onclick="inspectWord('cozy')">cozy</span> (مريح ودافئ)
+      </span>
+      <button class="icon-btn" onclick="speakWord('cozy')">🔊 استمع</button>
+    </div>
+    <div id="sec3-list"></div>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section class="section-card" id="sec4">
+    <div class="section-head">
+      <div>
+        <span class="section-badge">القسم الرابع • Matching</span>
+        <h2 class="section-title">A. Vocabulary. Match the words with their meanings</h2>
+        <p class="section-sub">وصّل بالنقر على الكلمة ثم معناها، أو اكتب حرف المعنى (<span class="en">a–g</span>) في المربع بجانب الكلمة.</p>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="reset-btn" onclick="clearMatch('m1')">مسح التوصيل</button>
+        <button class="check-btn" onclick="checkMatch('m1')">✓ تحقق من التوصيل</button>
+      </div>
+    </div>
+    <div id="sec4-board"></div>
+    <div class="feedback-box" id="m1-feedback"></div>
+  </section>
+
+  <!-- SECTION 5 -->
+  <section class="section-card" id="sec5">
+    <div class="section-head">
+      <div>
+        <span class="section-badge">القسم الخامس • Reading Vocabulary</span>
+        <h2 class="section-title">A. Match the words with their meanings (pages 60 & 61)</h2>
+        <p class="section-sub">وصّل كل كلمة بمعناها الصحيح بالنقر أو بكتابة الحرف (<span class="en">a–g</span>) ثم تحقق.</p>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="reset-btn" onclick="clearMatch('m2')">مسح التوصيل</button>
+        <button class="check-btn" onclick="checkMatch('m2')">✓ تحقق من التوصيل</button>
+      </div>
+    </div>
+    <div id="sec5-board"></div>
+    <div class="feedback-box" id="m2-feedback"></div>
+  </section>
+
+  <!-- SECTION 6 -->
+  <section class="section-card" id="sec6">
+    <div class="section-head">
+      <div>
+        <span class="section-badge">القسم السادس • Quick Check</span>
+        <h2 class="section-title">A. Vocabulary. Complete the sentences with these words</h2>
+        <p class="section-sub">اكتب الكلمة المناسبة من الصندوق العلوي داخل الفراغ (أو اضغط على الكلمة لإدراجها).</p>
+      </div>
+      <button class="check-btn" onclick="checkAllSec6()">✓ تحقق من جميع الجمل</button>
+    </div>
+
+    <div class="word-bank" id="sec6-bank"></div>
+    <div id="sec6-list"></div>
+  </section>
+</main>
+
+<!-- Floating Translation + Human Audio Bar -->
+<div class="translator-toast" id="translator-toast">
+  <div>
+    <div class="toast-word" id="toast-word">word</div>
+    <div class="toast-ar" id="toast-ar">الترجمة العربية</div>
+    <div class="toast-pos" id="toast-pos">اضغط على السماعة لإعادة النطق البشري</div>
+  </div>
+  <div class="toast-actions">
+    <button class="speak-circle" id="toast-speak-btn" onclick="replayCurrentAudio()" title="نطق بشري">🔊</button>
+    <button class="close-toast" onclick="closeToast()" title="إغلاق">✕</button>
+  </div>
+</div>
+
+<script>
+// ================= HUMAN ONLINE WORD PRONUNCIATION ENGINE =================
+let currentAccent = 'en-US';
+let lastSpokenWord = 'hello';
+let activeAudio = null;
+
+function setAccent(acc) {
+  currentAccent = acc;
+  document.getElementById('btn-us').classList.toggle('active', acc === 'en-US');
+  document.getElementById('btn-uk').classList.toggle('active', acc === 'en-GB');
+}
+
+function speakWord(word) {
+  if (!word) return;
+  const clean = word.replace(/[?.!,;:"]/g, '').trim();
+  if (!clean) return;
+  lastSpokenWord = clean;
+
+  if (activeAudio) {
+    activeAudio.pause();
+    activeAudio = null;
+  }
+
+  const btn = document.getElementById('toast-speak-btn');
+  if (btn) btn.classList.add('playing');
+
+  const q = encodeURIComponent(clean);
+  const isUK = currentAccent === 'en-GB';
+  // Primary: Youdao real human dictionary voice (type=1 UK, type=2 US)
+  const primaryUrl = `https://dict.youdao.com/dictvoice?audio=${q}&type=${isUK ? 1 : 2}`;
+  // Secondary: Google TTS human voice
+  const secondaryUrl = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${currentAccent}&q=${q}`;
+
+  const audio = new Audio(primaryUrl);
+  activeAudio = audio;
+
+  const done = () => { if (btn) btn.classList.remove('playing'); };
+
+  audio.onended = done;
+  audio.onerror = () => {
+    const fb = new Audio(secondaryUrl);
+    activeAudio = fb;
+    fb.onended = done;
+    fb.onerror = done;
+    fb.play().catch(done);
+  };
+  audio.play().catch(() => {
+    const fb = new Audio(secondaryUrl);
+    activeAudio = fb;
+    fb.onended = done;
+    fb.onerror = done;
+    fb.play().catch(done);
+  });
+}
+
+function replayCurrentAudio() {
+  speakWord(lastSpokenWord);
+}
+
+// ================= DICTIONARY FOR INSTANT TRANSLATION =================
+const DICT = {
+  "it": ["هو / هي (لغير العاقل)", "ضمير"],
+  "was": ["كان", "فعل ماضي"],
+  "part-time": ["دوام جزئي", "صفة"],
+  "part": ["جزء", "اسم"],
+  "time": ["وقت", "اسم"],
+  "job": ["وظيفة / عمل", "اسم"],
+  "wasn't": ["أليس كذلك (ماضي)", "فعل مساعد منفي"],
+  "he": ["هو", "ضمير"],
+  "works": ["يعمل", "فعل مضارع"],
+  "in": ["في", "حرف جر"],
+  "bank": ["بنك / مصرف", "اسم"],
+  "doesn't": ["أليس كذلك (مضارع)", "فعل مساعد منفي"],
+  "you": ["أنت / أنتم", "ضمير"],
+  "are": ["تكون", "فعل"],
+  "not": ["لا / ليس", "أداة نفي"],
+  "going": ["ذاهب / سوف", "فعل"],
+  "to": ["إلى / أن", "حرف جر"],
+  "resign": ["يستقيل من العمل", "فعل"],
+  "from": ["من", "حرف جر"],
+  "your": ["الخاص بك", "ضمير ملكية"],
+  "they": ["هم", "ضمير"],
+  "took": ["أخذوا / تولّوا", "فعل ماضي"],
+  "over": ["على / السيطرة على", "ظرف"],
+  "took over": ["استحوذوا على / تولّوا إدارة", "فعل مركب"],
+  "company": ["شركة", "اسم"],
+  "didn't": ["ألم يفعلوا", "فعل مساعد منفي"],
+  "there's": ["يوجد / هناك", "اختصار"],
+  "there": ["هناك", "ظرف"],
+  "new": ["جديد", "صفة"],
+  "manager": ["مدير", "اسم"],
+  "charge": ["مسؤولية", "اسم"],
+  "in charge": ["المسؤول / في موقع القيادة", "عبارة"],
+  "isn't": ["أليس كذلك", "فعل منفي"],
+  "we": ["نحن", "ضمير"],
+  "won't": ["لن", "فعل مستقبل منفي"],
+  "have": ["نملك / نعقد", "فعل"],
+  "another": ["آخر", "محدد"],
+  "meeting": ["اجتماع", "اسم"],
+  "today": ["اليوم", "ظرف زمان"],
+  "will": ["سوف / هل سنفعل", "فعل مساعد"],
+  "cyber": ["إلكتروني / سيبراني", "صفة"],
+  "in person": ["شخصياً / وجهاً لوجه", "عبارة"],
+  "person": ["شخص", "اسم"],
+  "online": ["عبر الإنترنت", "صفة / ظرف"],
+  "virtual": ["افتراضي", "صفة"],
+  "kidnapping": ["اختطاف", "اسم"],
+  "mugging": ["سطو / نشل بالإكراه", "اسم"],
+  "insured": ["مؤمَّن عليه (تأمين)", "صفة"],
+  "murder": ["جريمة قتل", "اسم"],
+  "cell": ["خلوي / محمول", "صفة"],
+  "phone": ["هاتف", "اسم"],
+  "cell phone": ["هاتف محمول", "اسم مركب"],
+  "internet": ["الإنترنت", "اسم"],
+  "pen": ["قلم حبر", "اسم"],
+  "fax": ["فاكس", "اسم"],
+  "machine": ["آلة / جهاز", "اسم"],
+  "fax machine": ["جهاز فاكس", "اسم مركب"],
+  "theft": ["سرقة", "اسم"],
+  "robbery": ["سطو / سرقة بالإكراه", "اسم"],
+  "pickpocketing": ["نشل الجيوب", "اسم"],
+  "misdemeanor": ["جنحة (مخالفة قانونية بسيطة)", "اسم"],
+  "hijack": ["يختطف (طائرة أو مركبة)", "فعل"],
+  "inmate": ["نزيل سجن / سجين", "اسم"],
+  "suspect": ["مشتبه به", "اسم"],
+  "robber": ["لص / سارق", "اسم"],
+  "pavement": ["رصيف الشارع", "اسم"],
+  "lush": ["خضراء مورقة / كثيفة النبات", "صفة"],
+  "pristine": ["نقية / بكر لم تمسسها يد", "صفة"],
+  "remote": ["بعيدة / نائية", "صفة"],
+  "undisturbed": ["هادئة / غير مضطربة / لم تُمس", "صفة"],
+  "conservation": ["حماية البيئة والحفاظ عليها", "اسم"],
+  "deforestation": ["إزالة الغابات وقطع الأشجار", "اسم"],
+  "preserve": ["يحافظ على / يصون", "فعل"],
+  "obviously": ["بوضوح / من الواضح", "ظرف"],
+  "officially": ["رسمياً / بشكل رسمي", "ظرف"],
+  "naturally": ["بشكل طبيعي", "ظرف"],
+  "clearly": ["بوضوح", "ظرف"],
+  "completely": ["تماماً / كلياً", "ظرف"],
+  "barely": ["بالكاد / نادراً", "ظرف"],
+  "scarcely": ["بالكاد / بصعوبة", "ظرف"],
+  "hardly": ["بالكاد / قلّما", "ظرف"],
+  "cozy": ["مريح ودافئ", "صفة"],
+  "relatively": ["نسبياً", "ظرف"],
+  "unique": ["فريد من نوعه", "صفة"],
+  "alternative": ["بديل", "اسم / صفة"],
+  "ecosystem": ["النظام البيئي", "اسم"],
+  "surface": ["سطح", "اسم"],
+  "widespread": ["واسع الانتشار", "صفة"],
+  "capsule": ["كبسولة / حجرة صغيرة", "اسم"],
+  "commercial": ["تجاري", "صفة"],
+  "satisfaction": ["الرضا / القناعة", "اسم"],
+  "status": ["الحالة / المكانة / الوضع", "اسم"],
+  "entail": ["يستلزم / يتطلب / ينطوي على", "فعل"],
+  "appreciate": ["يُقدّر / يمتنّ لـ", "فعل"],
+  "income": ["الدخل المالي", "اسم"],
+  "cooperate": ["يتعاون", "فعل"],
+  "respectful": ["محترم / مهذب", "صفة"],
+  "work": ["يعمل", "فعل"],
+  "together": ["معاً", "ظرف"],
+  "well": ["بشكل جيد", "ظرف"],
+  "money": ["مال / نقود", "اسم"],
+  "received": ["مستلم / مُكتسب", "صفة"],
+  "or": ["أو", "حرف عطف"],
+  "earned": ["مكتسب من عمل", "صفة"],
+  "polite": ["مهذب / مؤدب", "صفة"],
+  "showing": ["يُظهر", "فعل"],
+  "consideration": ["مراعاة / احترام للآخرين", "اسم"],
+  "feeling": ["شعور / إحساس", "اسم"],
+  "of": ["من / الـ", "حرف جر"],
+  "contentment": ["القناعة والرضا", "اسم"],
+  "state": ["حالة / وضع", "اسم"],
+  "condition": ["حالة / ظرف", "اسم"],
+  "involve": ["يتضمن / يشمل", "فعل"],
+  "require": ["يتطلب", "فعل"],
+  "be": ["يكون", "فعل"],
+  "grateful": ["شاكر / ممتن", "صفة"],
+  "for": ["لـ / من أجل", "حرف جر"],
+  "evolution": ["تطور تدريجي", "اسم"],
+  "distinct": ["متميز / مختلف بوضوح", "صفة"],
+  "prototype": ["نموذج أولي للاختبار", "اسم"],
+  "transmit": ["يبثّ / يرسل إشارة", "فعل"],
+  "patent": ["براءة اختراع", "اسم / فعل"],
+  "milestone": ["إنجاز بارز / نقطة تحول", "اسم"],
+  "affluence": ["الرخاء والثراء", "اسم"],
+  "having": ["امتلاك", "فعل"],
+  "plenty": ["وفرة / كثير من", "اسم"],
+  "and": ["و", "حرف عطف"],
+  "possessions": ["ممتلكات", "اسم"],
+  "the": ["الـ", "أداة تعريف"],
+  "gradual": ["تدريجي", "صفة"],
+  "change": ["تغيير", "اسم"],
+  "development": ["تطور / نمو", "اسم"],
+  "an": ["أداة نكرة", "أداة"],
+  "idea": ["فكرة", "اسم"],
+  "model": ["نموذج", "اسم"],
+  "used": ["مُستخدم", "صفة"],
+  "test": ["يختبر", "فعل"],
+  "car": ["سيارة", "اسم"],
+  "very": ["جداً", "ظرف"],
+  "important": ["مهم", "صفة"],
+  "event": ["حدث", "اسم"],
+  "something": ["شيء ما", "ضمير"],
+  "obtain": ["يحصل على", "فعل"],
+  "right": ["حق", "اسم"],
+  "make": ["يصنع", "فعل"],
+  "sell": ["يبيع", "فعل"],
+  "invention": ["اختراع", "اسم"],
+  "product": ["منتج", "اسم"],
+  "send": ["يرسل", "فعل"],
+  "out": ["للخارج", "ظرف"],
+  "send out": ["يبثّ / يرسل للخارج", "فعل مركب"],
+  "different": ["مختلف", "صفة"],
+  "air": ["يبثّ عبر الأثير (الإذاعة/التلفاز)", "فعل"],
+  "broadcast": ["يبثّ / يذيع", "فعل"],
+  "contestants": ["المتسابقون", "اسم جمع"],
+  "plot": ["يتآمر / يخطط سراً", "فعل"],
+  "puzzling": ["مُحيِّر / غامض", "صفة"],
+  "inspiring": ["مُلهِم / محفّز", "صفة"],
+  "prosperous": ["مزدهر / ناجح مالياً", "صفة"],
+  "version": ["نسخة / إصدار", "اسم"],
+  "two": ["اثنان", "رقم"],
+  "words": ["كلمات", "اسم"],
+  "that": ["التي / الذي", "اسم موصول"],
+  "mean": ["تعني", "فعل"],
+  "audience": ["جمهور / مستمعون", "اسم"],
+  "by": ["بواسطة / عبر", "حرف جر"],
+  "radio": ["راديو / إذاعة", "اسم"],
+  "television": ["تلفزيون", "اسم"],
+  "station": ["محطة", "اسم"],
+  "plan": ["يخطط", "فعل"],
+  "secretly": ["سراً / في الخفاء", "ظرف"],
+  "someone": ["شخص ما", "ضمير"],
+  "who": ["الذي", "اسم موصول"],
+  "has": ["لديه", "فعل"],
+  "had": ["حقق / امتلك", "فعل"],
+  "financial": ["مالي", "صفة"],
+  "success": ["نجاح", "اسم"],
+  "causes": ["يسبب", "فعل"],
+  "excitement": ["حماس / إثارة", "اسم"],
+  "strong": ["قوي", "صفة"],
+  "desire": ["رغبة", "اسم"],
+  "do": ["يفعل", "فعل"],
+  "people": ["أشخاص / ناس", "اسم"],
+  "take": ["يأخذ / يشارك", "فعل"],
+  "contest": ["مسابقة", "اسم"],
+  "called": ["يُسمّون / يُدعون", "فعل"],
+  "difficult": ["صعب", "صفة"],
+  "understand": ["يفهم", "فعل"],
+  "solve": ["يحل", "فعل"],
+  "variation": ["تنويع / نسخة معدّلة", "اسم"],
+  "earlier": ["سابق / أقدم", "صفة"],
+  "original": ["أصلي", "صفة"],
+  "thing": ["شيء", "اسم"]
+};
+
+function makeClickableText(sentence) {
+  return sentence.replace(/([A-Za-z]+(?:'[A-Za-z]+)?(?:-[A-Za-z]+)?)/g, (m) => {
+    const clean = m.replace(/'/g, "\\'");
+    return `<span class="word-token" onclick="inspectWord('${clean}')">${m}</span>`;
+  });
+}
+
+function inspectWord(rawWord) {
+  const key = rawWord.toLowerCase().trim();
+  const entry = DICT[key] || DICT[key.replace(/s$/, '')] || ["اضغط على السماعة لسماع النطق البشري للكلمة", "كلمة إنجليزية"];
+  document.getElementById('toast-word').textContent = rawWord;
+  document.getElementById('toast-ar').textContent = entry[0];
+  document.getElementById('toast-pos').textContent = entry[1];
+  document.getElementById('translator-toast').classList.add('open');
+  speakWord(rawWord);
+}
+
+function closeToast() {
+  document.getElementById('translator-toast').classList.remove('open');
+}
+
+// ================= DATA =================
+const SEC1_DATA = [
+  {
+    q: "1. It was a part-time job, ____________?",
+    opts: ["wasn't it?", "was it?", "didn't it?", "isn't it?"],
+    ans: 0,
+    exp: "الجملة مثبتة في الماضي البسيط (was)، لذلك نستخدم النفي (wasn't it?)."
+  },
+  {
+    q: "2. He works in a bank, ____________?",
+    opts: ["isn't he?", "doesn't he?", "don't he?", "does he?"],
+    ans: 1,
+    exp: "الفعل (works) في المضارع البسيط مع مفرد غائب، فالسؤال الذيلي المنفي هو (doesn't he?)."
+  },
+  {
+    q: "3. You are not going to resign from your job, ____________?",
+    opts: ["aren't you?", "do you?", "are you?", "will you?"],
+    ans: 2,
+    exp: "الجملة منفية بـ (are not)، لذلك يكون السؤال الذيلي مثبتاً (are you?)."
+  },
+  {
+    q: "4. They took over the company, ____________?",
+    opts: ["weren't they?", "don't they?", "did they?", "didn't they?"],
+    ans: 3,
+    exp: "الفعل (took over) في الماضي البسيط المثبت، فنستخدم (didn't they?)."
+  },
+  {
+    q: "5. There's a new manager in charge, ____________?",
+    opts: ["isn't it?", "isn't there?", "is there?", "hasn't there?"],
+    ans: 1,
+    exp: "الاختصار (There's) أصله (There is)، فننفيه بـ (isn't there?)."
+  },
+  {
+    q: "6. We won't have another meeting today, ____________?",
+    opts: ["won't we?", "do we?", "will we?", "shall we?"],
+    ans: 2,
+    exp: "الجملة منفية بـ (won't = will not)، لذلك يكون السؤال الذيلي مثبتاً (will we?)."
+  }
+];
+
+const SEC2_DATA = [
+  { num: 1, opts: ["a. kidnapping", "b. mugging", "c. insured", "d. murder"], ans: 2, exp: "insured (مؤمَّن عليه) مصطلح تأمين، بينما البقية جرائم." },
+  { num: 2, opts: ["a. cell phone", "b. Internet", "c. pen", "d. fax machine"], ans: 2, exp: "pen (قلم) أداة كتابة تقليدية، والبقية وسائل اتصال إلكترونية." },
+  { num: 3, opts: ["a. theft", "b. robbery", "c. pickpocketing", "d. misdemeanor"], ans: 3, exp: "misdemeanor (جنحة عامة)، بينما البقية أنواع محددة من السرقة." },
+  { num: 4, opts: ["a. hijack", "b. inmate", "c. suspect", "d. robber"], ans: 0, exp: "hijack (يختطف) فعل، بينما البقية أسماء لأشخاص مرتبطين بالجريمة والسجن." },
+  { num: 5, opts: ["a. pavement", "b. lush", "c. pristine", "d. remote"], ans: 0, exp: "pavement (رصيف إسفلتي) من صنع الإنسان، والبقية صفات للطبيعة البكر." },
+  { num: 6, opts: ["a. undisturbed", "b. conservation", "c. deforestation", "d. preserve"], ans: 2, exp: "deforestation (إزالة الغابات) تدمير للبيئة، والبقية تدل على حمايتها." },
+  { num: 7, opts: ["a. obviously", "b. officially", "c. naturally", "d. clearly"], ans: 1, exp: "officially (رسمياً) تتعلق بالجهات الرسمية، والبقية تعني (بوضوح/بشكل طبيعي)." },
+  { num: 8, opts: ["a. completely", "b. barely", "c. scarcely", "d. hardly"], ans: 0, exp: "completely (تماماً/كلياً) عكس البقية التي تعني (بالكاد/نادراً)." }
+];
+
+// Pattern: lowercase = given letter, UPPERCASE = missing letter to type
+const SEC3_DATA = [
+  { num: 1, pattern: "rElAtivELy", word: "relatively", ar: "نسبياً" },
+  { num: 2, pattern: "UnIqUe", word: "unique", ar: "فريد من نوعه" },
+  { num: 3, pattern: "alTeRnAtivE", word: "alternative", ar: "بديل" },
+  { num: 4, pattern: "eCoSyStem", word: "ecosystem", ar: "النظام البيئي" },
+  { num: 5, pattern: "SurFace", word: "surface", ar: "سطح" },
+  { num: 6, pattern: "WidesPreaD", word: "widespread", ar: "واسع الانتشار" },
+  { num: 7, pattern: "caPsulE", word: "capsule", ar: "كبسولة" },
+  { num: 8, pattern: "cOMmeRcial", word: "commercial", ar: "تجاري" },
+  { num: 9, pattern: "UndiSturBed", word: "undisturbed", ar: "هادئ / غير مضطرب" }
+];
+
+const MATCH_DATA = {
+  m1: {
+    left: [
+      { num: 1, word: "satisfaction", ans: "d" },
+      { num: 2, word: "status", ans: "e" },
+      { num: 3, word: "entail", ans: "f" },
+      { num: 4, word: "appreciate", ans: "g" },
+      { num: 5, word: "income", ans: "b" },
+      { num: 6, word: "cooperate", ans: "a" },
+      { num: 7, word: "respectful", ans: "c" }
+    ],
+    right: [
+      { key: "a", text: "to work together well" },
+      { key: "b", text: "money received or earned" },
+      { key: "c", text: "polite, showing consideration" },
+      { key: "d", text: "feeling of contentment" },
+      { key: "e", text: "state or condition" },
+      { key: "f", text: "to involve or require" },
+      { key: "g", text: "to be grateful for" }
+    ]
+  },
+  m2: {
+    left: [
+      { num: 1, word: "evolution", ans: "b" },
+      { num: 2, word: "distinct", ans: "g" },
+      { num: 3, word: "prototype", ans: "c" },
+      { num: 4, word: "transmit", ans: "f" },
+      { num: 5, word: "patent", ans: "e" },
+      { num: 6, word: "milestone", ans: "d" },
+      { num: 7, word: "affluence", ans: "a" }
+    ],
+    right: [
+      { key: "a", text: "having plenty of money and possessions" },
+      { key: "b", text: "the gradual change and development of an idea" },
+      { key: "c", text: "a model used to test a new machine, car, etc." },
+      { key: "d", text: "a very important event in the development of something" },
+      { key: "e", text: "obtain the right to make or sell a new invention or product" },
+      { key: "f", text: "send out" },
+      { key: "g", text: "clearly different" }
+    ]
+  }
+};
+
+const SEC6_WORDS = ["air", "contestants", "plot", "puzzling", "broadcast", "inspiring", "prosperous", "version"];
+const SEC6_DATA = [
+  {
+    num: 1,
+    parts: ['Two words that mean "to transmit to an audience by radio or television station" are to ', ' and to ', '.'],
+    ans: ["air", "broadcast"],
+    exp: "الكلمتان اللتان تعنيان البث عبر الإذاعة أو التلفاز هما: air و broadcast."
+  },
+  {
+    num: 2,
+    parts: ['To plan something secretly is to ', '.'],
+    ans: ["plot"],
+    exp: "التخطيط لشيء سراً يعني: plot."
+  },
+  {
+    num: 3,
+    parts: ['Someone who has had financial success is ', '.'],
+    ans: ["prosperous"],
+    exp: "الشخص الذي حقق نجاحاً مالياً وازدهاراً يُوصف بأنه: prosperous."
+  },
+  {
+    num: 4,
+    parts: ['Something that causes a feeling of excitement and strong desire to do something important is ', '.'],
+    ans: ["inspiring"],
+    exp: "الشيء الذي يبعث الحماس والرغبة القوية لفعل أمر مهم هو: inspiring (مُلهم)."
+  },
+  {
+    num: 5,
+    parts: ['People who take part in a contest are called ', '.'],
+    ans: ["contestants"],
+    exp: "المشاركون في مسابقة يُسمّون: contestants (متسابقون)."
+  },
+  {
+    num: 6,
+    parts: ['Something that is difficult to understand or solve is ', '.'],
+    ans: ["puzzling"],
+    exp: "الشيء الصعب الفهم أو الحل يُوصف بأنه: puzzling (مُحيّر)."
+  },
+  {
+    num: 7,
+    parts: ['A variation of an earlier or original thing is a ', '.'],
+    ans: ["version"],
+    exp: "النسخة المعدّلة عن شيء سابق أو أصلي هي: version."
+  }
+];
+
+// ================= SCORE STATE =================
+const scoreMap = {};
+const TOTAL_POINTS = 6 + 8 + 9 + 7 + 7 + 7; // 44
+document.getElementById('score-text').textContent = `0 / ${TOTAL_POINTS}`;
+
+function updateScore() {
+  const correctCount = Object.values(scoreMap).filter(Boolean).length;
+  document.getElementById('score-text').textContent = `${correctCount} / ${TOTAL_POINTS}`;
+  document.getElementById('progress-bar').style.width = `${Math.round((correctCount / TOTAL_POINTS) * 100)}%`;
+}
+
+// ================= RENDER SEC 1 & SEC 2 =================
+function renderMCQ(containerId, items, prefix, isSec1) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = '';
+  items.forEach((item, idx) => {
+    const qKey = `${prefix}_${idx}`;
+    const card = document.createElement('div');
+    card.className = 'q-item';
+    card.id = `card_${qKey}`;
+
+    const topHtml = isSec1
+      ? `<div class="q-top">
+           <div class="q-prompt">${makeClickableText(item.q)}</div>
+         </div>`
+      : `<div class="q-top">
+           <div class="q-prompt"><strong>${item.num}.</strong> اختر الكلمة المختلفة:</div>
+         </div>`;
+
+    let optsHtml = '<div class="options-grid">';
+    item.opts.forEach((optText, oIdx) => {
+      const cleanWord = optText.replace(/^[a-d]\.\s*/i, '');
+      optsHtml += `
+        <div class="opt-wrap" id="opt_${qKey}_${oIdx}">
+          <button class="opt-main" onclick="chooseMCQ('${qKey}', ${oIdx}, ${item.ans}, \`${item.exp}\`, \`${cleanWord.replace(/'/g, "\\'")}\`)">${optText}</button>
+          <div class="opt-side">
+            <button class="opt-mini" title="ترجمة للعربية" onclick="inspectWord(\`${cleanWord.replace(/'/g, "\\'")}\`)">🌐</button>
+            <button class="opt-mini" title="نطق بشري" onclick="speakWord(\`${cleanWord.replace(/'/g, "\\'")}\`)">🔊</button>
+          </div>
+        </div>
+      `;
+    });
+    optsHtml += '</div>';
+
+    card.innerHTML = `${topHtml}${optsHtml}<div class="feedback-box" id="fb_${qKey}"></div>`;
+    container.appendChild(card);
+  });
+}
+
+function chooseMCQ(qKey, chosenIdx, correctIdx, exp, speakTarget) {
+  const card = document.getElementById(`card_${qKey}`);
+  const fb = document.getElementById(`fb_${qKey}`);
+  const totalOpts = 4;
+
+  for (let i = 0; i < totalOpts; i++) {
+    const el = document.getElementById(`opt_${qKey}_${i}`);
+    if (el) el.classList.remove('chosen-correct', 'chosen-wrong');
+  }
+
+  const isRight = chosenIdx === correctIdx;
+  scoreMap[qKey] = isRight;
+  updateScore();
+
+  card.classList.remove('correct', 'wrong');
+  card.classList.add(isRight ? 'correct' : 'wrong');
+
+  document.getElementById(`opt_${qKey}_${chosenIdx}`).classList.add(isRight ? 'chosen-correct' : 'chosen-wrong');
+  if (!isRight) {
+    document.getElementById(`opt_${qKey}_${correctIdx}`).classList.add('chosen-correct');
+  }
+
+  fb.className = `feedback-box show ${isRight ? 'ok' : 'no'}`;
+  fb.innerHTML = isRight
+    ? `✅ <strong>إجابة صحيحة!</strong> ${exp}`
+    : `❌ <strong>إجابة غير صحيحة.</strong> ${exp}`;
+
+  speakWord(speakTarget);
+}
+
+// ================= RENDER SEC 3 (SPELLING LETTER BOXES) =================
+function renderSec3() {
+  const container = document.getElementById('sec3-list');
+  container.innerHTML = '';
+  SEC3_DATA.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'q-item';
+    card.id = `card_s3_${idx}`;
+
+    let trackHtml = `<strong class="en" style="margin-right:8px;">${item.num}.</strong>`;
+    let blankCounter = 0;
+    for (const ch of item.pattern) {
+      if (ch >= 'A' && ch <= 'Z') {
+        const expected = ch.toLowerCase();
+        trackHtml += `<input type="text" maxlength="1" class="letter-input" id="s3_${idx}_${blankCounter}" data-expected="${expected}" oninput="handleLetterInput(this, ${idx}, ${blankCounter})" onkeydown="handleLetterKey(event, ${idx}, ${blankCounter})" />`;
+        blankCounter++;
+      } else {
+        trackHtml += `<span class="static-char">${ch}</span>`;
+      }
+    }
+
+    card.innerHTML = `
+      <div class="spell-row">
+        <div class="letters-track">${trackHtml}</div>
+        <div style="display:flex; gap:6px; align-items:center; direction:rtl;">
+          <button class="icon-btn" onclick="speakWord('${item.word}')">🔊 استمع للكلمة</button>
+          <button class="icon-btn" onclick="inspectWord('${item.word}')">🌐 المعنى</button>
+          <button class="check-btn" onclick="checkSec3(${idx})">✓ تحقق</button>
+        </div>
+      </div>
+      <div class="feedback-box" id="fb_s3_${idx}"></div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function handleLetterInput(el, qIdx, bIdx) {
+  el.value = el.value.replace(/[^a-zA-Z]/g, '').toLowerCase();
+  if (el.value.length === 1) {
+    const next = document.getElementById(`s3_${qIdx}_${bIdx + 1}`);
+    if (next) next.focus();
+  }
+}
+
+function handleLetterKey(e, qIdx, bIdx) {
+  if (e.key === 'Backspace' && !e.target.value && bIdx > 0) {
+    const prev = document.getElementById(`s3_${qIdx}_${bIdx - 1}`);
+    if (prev) prev.focus();
+  } else if (e.key === 'Enter') {
+    checkSec3(qIdx);
+  }
+}
+
+function checkSec3(idx) {
+  const item = SEC3_DATA[idx];
+  const card = document.getElementById(`card_s3_${idx}`);
+  const fb = document.getElementById(`fb_s3_${idx}`);
+  const inputs = card.querySelectorAll('.letter-input');
+  let allOk = true;
+
+  inputs.forEach(inp => {
+    const val = inp.value.trim().toLowerCase();
+    const exp = inp.dataset.expected;
+    inp.classList.remove('ok', 'no');
+    if (val === exp) {
+      inp.classList.add('ok');
+    } else {
+      inp.classList.add('no');
+      allOk = false;
+    }
+  });
+
+  scoreMap[`s3_${idx}`] = allOk;
+  updateScore();
+
+  card.classList.remove('correct', 'wrong');
+  card.classList.add(allOk ? 'correct' : 'wrong');
+
+  fb.className = `feedback-box show ${allOk ? 'ok' : 'no'}`;
+  fb.innerHTML = allOk
+    ? `✅ <strong>ممتاز!</strong> الكلمة صحيحة: <strong class="en">${item.word}</strong> (${item.ar})`
+    : `❌ <strong>يوجد حرف غير صحيح.</strong> الكلمة الكاملة هي: <strong class="en">${item.word}</strong> (${item.ar})`;
+
+  speakWord(item.word);
+}
+
+// ================= RENDER SEC 4 & 5 (REAL MATCHING + SVG LINES) =================
+const matchState = {
+  m1: { selectedLeft: null, links: {} },
+  m2: { selectedLeft: null, links: {} }
+};
+
+function renderMatchBoard(boardId, mKey) {
+  const container = document.getElementById(boardId);
+  const data = MATCH_DATA[mKey];
+
+  let leftHtml = '<div class="match-col">';
+  data.left.forEach(item => {
+    leftHtml += `
+      <div class="match-left-item" id="${mKey}_L_${item.num}" onclick="selectMatchLeft('${mKey}', ${item.num})">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="pill-tag">${item.num}</span>
+          <input type="text" maxlength="1" class="match-letter-box" id="${mKey}_INP_${item.num}"
+                 placeholder="_" onclick="event.stopPropagation()"
+                 oninput="onMatchInput('${mKey}', ${item.num}, this.value)" />
+          <strong class="en" style="font-size:1rem;">${makeClickableText(item.word)}</strong>
+        </div>
+        <div class="mini-tools" onclick="event.stopPropagation()">
+          <button class="opt-mini" onclick="inspectWord('${item.word}')" title="ترجمة">🌐</button>
+          <button class="opt-mini" onclick="speakWord('${item.word}')" title="نطق">🔊</button>
+        </div>
+      </div>
+    `;
+  });
+  leftHtml += '</div>';
+
+  const svgHtml = `<svg class="match-svg" id="${mKey}_svg"></svg>`;
+
+  let rightHtml = '<div class="match-col">';
+  data.right.forEach(item => {
+    rightHtml += `
+      <div class="match-right-item" id="${mKey}_R_${item.key}" onclick="selectMatchRight('${mKey}', '${item.key}')">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="pill-tag" style="background:#f3e8ff; color:#6b21a8;">${item.key}</span>
+          <span class="en" style="font-size:0.93rem;">${makeClickableText(item.text)}</span>
+        </div>
+      </div>
+    `;
+  });
+  rightHtml += '</div>';
+
+  container.innerHTML = `<div class="match-board" id="${mKey}_board_wrap">${leftHtml}${svgHtml}${rightHtml}</div>`;
+}
+
+function selectMatchLeft(mKey, num) {
+  const st = matchState[mKey];
+  document.querySelectorAll(`#${mKey}_board_wrap .match-left-item`).forEach(el => el.classList.remove('selected'));
+  st.selectedLeft = num;
+  document.getElementById(`${mKey}_L_${num}`).classList.add('selected');
+}
+
+function selectMatchRight(mKey, rKey) {
+  const st = matchState[mKey];
+  if (!st.selectedLeft) {
+    const firstUnlinked = MATCH_DATA[mKey].left.find(x => !st.links[x.num]);
+    if (firstUnlinked) st.selectedLeft = firstUnlinked.num;
+    else return;
+  }
+  const num = st.selectedLeft;
+  st.links[num] = rKey;
+  const inp = document.getElementById(`${mKey}_INP_${num}`);
+  if (inp) inp.value = rKey;
+
+  document.querySelectorAll(`#${mKey}_board_wrap .match-left-item`).forEach(el => el.classList.remove('selected'));
+  st.selectedLeft = null;
+  drawMatchLines(mKey);
+}
+
+function onMatchInput(mKey, num, val) {
+  const clean = val.replace(/[^a-gA-G]/g, '').toLowerCase();
+  const inp = document.getElementById(`${mKey}_INP_${num}`);
+  inp.value = clean;
+  if (clean) {
+    matchState[mKey].links[num] = clean;
+  } else {
+    delete matchState[mKey].links[num];
+  }
+  drawMatchLines(mKey);
+}
+
+function drawMatchLines(mKey, checked = false) {
+  const wrap = document.getElementById(`${mKey}_board_wrap`);
+  const svg = document.getElementById(`${mKey}_svg`);
+  if (!wrap || !svg) return;
+  const wrapRect = wrap.getBoundingClientRect();
+  svg.innerHTML = '';
+
+  const data = MATCH_DATA[mKey];
+  Object.entries(matchState[mKey].links).forEach(([numStr, rKey]) => {
+    const num = Number(numStr);
+    const leftEl = document.getElementById(`${mKey}_L_${num}`);
+    const rightEl = document.getElementById(`${mKey}_R_${rKey}`);
+    if (!leftEl || !rightEl) return;
+
+    const lRect = leftEl.getBoundingClientRect();
+    const rRect = rightEl.getBoundingClientRect();
+
+    const x1 = lRect.right - wrapRect.left;
+    const y1 = lRect.top + lRect.height / 2 - wrapRect.top;
+    const x2 = rRect.left - wrapRect.left;
+    const y2 = rRect.top + rRect.height / 2 - wrapRect.top;
+
+    let stroke = '#7c3aed';
+    if (checked) {
+      const expected = data.left.find(x => x.num === num)?.ans;
+      stroke = (rKey === expected) ? '#16a34a' : '#dc2626';
+    }
+
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    const cx = (x1 + x2) / 2;
+    path.setAttribute('d', `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`);
+    path.setAttribute('stroke', stroke);
+    path.setAttribute('stroke-width', '3');
+    path.setAttribute('fill', 'none');
+    svg.appendChild(path);
+  });
+}
+
+function clearMatch(mKey) {
+  matchState[mKey] = { selectedLeft: null, links: {} };
+  MATCH_DATA[mKey].left.forEach(item => {
+    const inp = document.getElementById(`${mKey}_INP_${item.num}`);
+    if (inp) inp.value = '';
+    const el = document.getElementById(`${mKey}_L_${item.num}`);
+    if (el) el.classList.remove('correct', 'wrong', 'selected');
+    delete scoreMap[`${mKey}_${item.num}`];
+  });
+  document.getElementById(`${mKey}_svg`).innerHTML = '';
+  const fb = document.getElementById(`${mKey}-feedback`);
+  fb.className = 'feedback-box';
+  updateScore();
+}
+
+function checkMatch(mKey) {
+  const data = MATCH_DATA[mKey];
+  let correctCount = 0;
+  data.left.forEach(item => {
+    const userAns = (matchState[mKey].links[item.num] || '').toLowerCase();
+    const el = document.getElementById(`${mKey}_L_${item.num}`);
+    el.classList.remove('correct', 'wrong');
+    const ok = userAns === item.ans;
+    scoreMap[`${mKey}_${item.num}`] = ok;
+    if (ok) {
+      el.classList.add('correct');
+      correctCount++;
+    } else {
+      el.classList.add('wrong');
+    }
+  });
+  drawMatchLines(mKey, true);
+  updateScore();
+
+  const fb = document.getElementById(`${mKey}-feedback`);
+  fb.className = `feedback-box show ${correctCount === data.left.length ? 'ok' : 'no'}`;
+  fb.innerHTML = correctCount === data.left.length
+    ? `✅ <strong>رائع!</strong> جميع التوصيلات صحيحة (${correctCount} من 7).`
+    : `حصلت على <strong>${correctCount} من 7</strong>. الحروف الصحيحة بالترتيب: <span class="en">1→${data.left[0].ans}, 2→${data.left[1].ans}, 3→${data.left[2].ans}, 4→${data.left[3].ans}, 5→${data.left[4].ans}, 6→${data.left[5].ans}, 7→${data.left[6].ans}</span>`;
+}
+
+window.addEventListener('resize', () => {
+  drawMatchLines('m1');
+  drawMatchLines('m2');
+});
+
+// ================= RENDER SEC 6 (TOP WORD BANK + INLINE INPUTS) =================
+let focusedBlankId = null;
+
+function renderSec6() {
+  const bank = document.getElementById('sec6-bank');
+  bank.innerHTML = '';
+  SEC6_WORDS.forEach(w => {
+    const chip = document.createElement('div');
+    chip.className = 'bank-chip';
+    chip.id = `bank_${w}`;
+    chip.innerHTML = `
+      <span onclick="insertBankWord('${w}')">${w}</span>
+      <button class="opt-mini" onclick="inspectWord('${w}')" title="ترجمة">🌐</button>
+      <button class="opt-mini" onclick="speakWord('${w}')" title="نطق">🔊</button>
+    `;
+    bank.appendChild(chip);
+  });
+
+  const list = document.getElementById('sec6-list');
+  list.innerHTML = '';
+  SEC6_DATA.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'q-item';
+    card.id = `card_s6_${idx}`;
+
+    let sentenceHtml = `<strong style="margin-right:6px;">${item.num}.</strong>`;
+    item.parts.forEach((part, pIdx) => {
+      sentenceHtml += makeClickableText(part);
+      if (pIdx < item.ans.length) {
+        const inpId = `s6_inp_${idx}_${pIdx}`;
+        sentenceHtml += `<input type="text" class="blank-input" id="${inpId}" placeholder="اكتب الكلمة..." onfocus="focusedBlankId='${inpId}'" oninput="refreshWordBank()" onkeydown="if(event.key==='Enter') checkSec6Item(${idx})" />`;
+      }
+    });
+
+    card.innerHTML = `
+      <div class="q-top">
+        <div class="q-prompt" style="line-height:2.1;">${sentenceHtml}</div>
+        <div class="mini-tools">
+          <button class="check-btn" onclick="checkSec6Item(${idx})">✓ تحقق</button>
+        </div>
+      </div>
+      <div class="feedback-box" id="fb_s6_${idx}"></div>
+    `;
+    list.appendChild(card);
+  });
+}
+
+function refreshWordBank() {
+  const typed = new Set();
+  document.querySelectorAll('#sec6-list .blank-input').forEach(inp => {
+    const v = inp.value.trim().toLowerCase();
+    if (v) typed.add(v);
+  });
+  SEC6_WORDS.forEach(w => {
+    const chip = document.getElementById(`bank_${w}`);
+    if (chip) chip.classList.toggle('used', typed.has(w));
+  });
+}
+
+function insertBankWord(word) {
+  let target = focusedBlankId ? document.getElementById(focusedBlankId) : null;
+  if (!target) {
+    target = Array.from(document.querySelectorAll('#sec6-list .blank-input')).find(i => !i.value.trim());
+  }
+  if (target) {
+    target.value = word;
+    target.focus();
+    refreshWordBank();
+  }
+  speakWord(word);
+}
+
+function checkSec6Item(idx) {
+  const item = SEC6_DATA[idx];
+  const card = document.getElementById(`card_s6_${idx}`);
+  const fb = document.getElementById(`fb_s6_${idx}`);
+  let allOk = true;
+
+  item.ans.forEach((expected, pIdx) => {
+    const inp = document.getElementById(`s6_inp_${idx}_${pIdx}`);
+    const val = inp.value.trim().toLowerCase();
+    inp.classList.remove('ok', 'no');
+    if (val === expected.toLowerCase()) {
+      inp.classList.add('ok');
+    } else {
+      inp.classList.add('no');
+      allOk = false;
+    }
+  });
+
+  scoreMap[`s6_${idx}`] = allOk;
+  updateScore();
+
+  card.classList.remove('correct', 'wrong');
+  card.classList.add(allOk ? 'correct' : 'wrong');
+
+  fb.className = `feedback-box show ${allOk ? 'ok' : 'no'}`;
+  fb.innerHTML = allOk
+    ? `✅ <strong>إجابة صحيحة!</strong> ${item.exp}`
+    : `❌ <strong>إجابة غير صحيحة.</strong> الإجابة الصحيحة: <strong class="en">${item.ans.join(' / ')}</strong> — ${item.exp}`;
+
+  speakWord(item.ans[0]);
+}
+
+function checkAllSec6() {
+  SEC6_DATA.forEach((_, idx) => checkSec6Item(idx));
+}
+
+// ================= NAVIGATION & RESET =================
+function filterSection(secId, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['sec1', 'sec2', 'sec3', 'sec4', 'sec5', 'sec6'].forEach(id => {
+    const el = document.getElementById(id);
+    el.style.display = (secId === 'all' || secId === id) ? 'block' : 'none';
+  });
+  setTimeout(() => {
+    drawMatchLines('m1');
+    drawMatchLines('m2');
+  }, 50);
+}
+
+function resetAll() {
+  for (const k in scoreMap) delete scoreMap[k];
+  updateScore();
+  renderMCQ('sec1-list', SEC1_DATA, 's1', true);
+  renderMCQ('sec2-list', SEC2_DATA, 's2', false);
+  renderSec3();
+  renderMatchBoard('sec4-board', 'm1');
+  renderMatchBoard('sec5-board', 'm2');
+  clearMatch('m1');
+  clearMatch('m2');
+  renderSec6();
+  focusedBlankId = null;
+}
+
+// Initialize all sections
+resetAll();
+</script>
+</body>
+</html>
